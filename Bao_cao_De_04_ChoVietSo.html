@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo cáo Đề 04 — Chợ Việt Số (2025)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #0f766e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --pos: #047857;
+      --neg: #b91c1c;
+      --warn-bg: #fef2f2;
+      --ok-bg: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .print-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .print-bar span { font-size: 13px; color: #cbd5e1; }
+    .print-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .print-btn:hover { background: #1d4ed8; }
+    .container {
+      max-width: 1040px;
+      margin: 24px auto 48px;
+      background: var(--card);
+      padding: 40px 48px;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+    }
+    header.report-head {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 6px 0 8px;
+      font-size: 24px;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+    .subtitle { color: var(--muted); font-size: 13.5px; margin: 0; }
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0 22px;
+      font-size: 13.5px;
+    }
+    .callout.warn {
+      background: #fef2f2;
+      border-left-color: #dc2626;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .kpi-val { font-size: 20px; font-weight: 700; color: var(--primary); margin: 4px 0 2px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    h2 {
+      color: var(--primary);
+      font-size: 18px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 6px;
+      margin: 28px 0 12px;
+      page-break-after: avoid;
+    }
+    h3 { color: #1e293b; font-size: 15px; margin: 18px 0 8px; page-break-after: avoid; }
+    h4 { color: #334155; font-size: 13.5px; margin: 0 0 8px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 12.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+    }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody tr:nth-child(even) { background: #fafcff; }
+    .pos { color: var(--pos); font-weight: 700; }
+    .neg { color: var(--neg); font-weight: 700; }
+    .badge-ok { background: var(--ok-bg); color: var(--pos); padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+    .badge-warn { background: var(--warn-bg); color: var(--neg); padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 10px 0 16px;
+    }
+    .subcard {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+    }
+    ul, ol { padding-left: 20px; margin: 8px 0 14px; }
+    li { margin-bottom: 6px; }
+    footer {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media print {
+      body { background: #fff; font-size: 11.5px; }
+      .print-bar { display: none !important; }
+      .container { box-shadow: none; margin: 0; padding: 0; max-width: 100%; }
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      table { font-size: 10.5px; page-break-inside: auto; }
+      tr { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span>Báo cáo Đề 04 — Chợ Việt Số (100% số liệu kiểm toán Python từ <code>Du_lieu/De_04/</code>)</span>
+    <button class="print-btn" onclick="window.print()">In / Lưu Báo cáo PDF</button>
+  </div>
+
+  <div class="container">
+    <header class="report-head">
+      <div class="eyebrow">Báo cáo Phân tích Dữ liệu &amp; Hệ thống Data Analytics Agent</div>
+      <h1>ĐỀ 04: SÀN THƯƠNG MẠI ĐIỆN TỬ CHỢ VIỆT SỐ (NĂM 2025)</h1>
+      <p class="subtitle">Kiểm toán dữ liệu 48.480 dòng • Đối soát 100% • Chống nhân bản dòng (Anti-Fanout) • Chẩn đoán Q3→Q4 • Kiểm thử Idempotency</p>
+    </header>
+
+    <div class="callout">
+      <b>Cam kết toàn vẹn số liệu:</b> Toàn bộ số liệu trong báo cáo này được tính toán hoàn toàn bằng script Python (<code>pandas</code>/<code>numpy</code>) trên bộ dữ liệu gốc <code>Du_lieu/De_04/</code>, không ước lượng và không tính tay.
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Doanh thu thuần 2025</div>
+        <div class="kpi-val">44.863.962.495</div>
+        <div class="kpi-sub">VNĐ • Đạt <b>96.40%</b> chỉ tiêu</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Lợi nhuận gộp</div>
+        <div class="kpi-val">14.944.993.459</div>
+        <div class="kpi-sub">Biên LN gộp cả năm: <b>33.31%</b></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">AOV (Đơn hoàn tất)</div>
+        <div class="kpi-val">1,126,528</div>
+        <div class="kpi-sub">VNĐ / 39.825 đơn COMPLETED</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Tỷ lệ hủy đơn</div>
+        <div class="kpi-val">6.65%</div>
+        <div class="kpi-sub">3.001 hủy / 45.120 đơn sạch</div>
+      </div>
+    </div>
+
+    <h2>1. Tóm tắt điều hành (Executive Summary)</h2>
+    <p>Trong năm 2025, hệ thống <b>Chợ Việt Số</b> ghi nhận <b>48.480 dòng dữ liệu thô</b> từ <code>source_A.csv</code> (24.000) và <code>source_B.csv</code> (24.480). Sau khi làm sạch và đối soát toàn vẹn, tập dữ liệu sạch gồm <b>45.120 giao dịch hợp lệ</b> đạt doanh thu <b>44.863.962.495 VNĐ</b> (thiếu 1.676.321.134 VNĐ so với chỉ tiêu 46.540.283.629 VNĐ).</p>
+    <div class="callout warn">
+      <b>3 phát hiện trọng yếu cần hành động ngay:</b>
+      <ol>
+        <li><b>Cú sốc biên lợi nhuận &amp; hủy đơn trong Q4/2025:</b> Biên lợi nhuận gộp rơi từ vùng <b>34,2%–34,6%</b> (Q1–Q3) xuống <b>29,69%–29,99%</b> (Q4); tỷ lệ hủy tăng vọt lên <b>8,12% (T10) → 8,81% (T11) → 9,30% (T12)</b>. Tương quan <code>discount_rate</code> vs <code>gross_margin</code> đạt <b><code>r = -0.8761</code></b>.</li>
+        <li><b>Phân hóa mạnh Q3→Q4:</b> Kênh <b>APP</b> (+475,39 tr, +12,67%) và <b>BEAUTY</b> (+501,89 tr, +17,77%) kéo tăng trưởng ròng (+205,68 tr), bù đắp cho đà giảm sâu của <b>SOCIAL</b> (-385,44 tr, tỷ lệ hủy 8,46%) và <b>HOME</b> (-301,38 tr).</li>
+        <li><b>Lỗi dữ liệu đầu vào có cấu trúc:</b> 5,94% (2.880 dòng) bị cách ly chia đều 6 lỗi × 480 dòng và 0,99% (480 dòng) trùng lặp khóa.</li>
+      </ol>
+    </div>
+
+    <h2>2. Kiến trúc Hệ thống Data Analytics Agent &amp; 3 Chốt kiểm tra (HITL)</h2>
+    <table><thead><tr><th class="">Giai đoạn</th><th class="">Skill / Cổng kiểm soát</th><th class="">Nhiệm vụ cốt lõi</th><th class="">Artifacts đầu ra</th></tr></thead><tbody><tr><td class="">Giai đoạn 1</td><td class=""><code>data_prep</code> (<code>prep_de04.py</code>)</td><td class="">Gắn lineage, phân loại lỗi/trùng, giữ ngoại lai hợp lệ, chống fan-out khi nối <code>events.csv</code> &amp; danh mục.</td><td class=""><code>clean.csv</code>, <code>quarantine.csv</code>, <code>duplicates.csv</code>, <code>quality_report.json</code></td></tr><tr><td class=""><b>Gate 1</b></td><td class=""><b>Data Quality &amp; Schema Gate</b></td><td class="">Dừng bắt buộc để người dùng duyệt đối soát 48.480 dòng, ngoại lai hợp lệ và kiểm toán doanh thu trước/sau Join.</td><td class="">Approved / Re-run</td></tr><tr><td class="">Giai đoạn 2</td><td class=""><code>auto_eda</code> (<code>eda.py</code>)</td><td class="">Thống kê mô tả (<code>ddof=1</code>), ngoại lai Tukey 1.5×IQR, tương quan cặp biến hợp lệ.</td><td class=""><code>eda_summary.json</code>, biểu đồ Plotly</td></tr><tr><td class="">Giai đoạn 3</td><td class=""><code>kpi_calculator</code> &amp; <code>root_cause_diag</code></td><td class="">Tính KPI, đối chiếu chỉ tiêu, phân tích đóng góp Q3→Q4 và yếu tố ảnh hưởng tỷ lệ hủy.</td><td class=""><code>kpi_metrics.json</code>, <code>diagnostic.md</code>, <code>report_bundle.json</code></td></tr><tr><td class=""><b>Gate 2</b></td><td class=""><b>Logic &amp; Anomaly Validation</b></td><td class="">Dừng để chuyên gia xác nhận giả thuyết cú sốc biên LN Q4 và bất thường kênh SOCIAL.</td><td class="">Approved / Re-run</td></tr><tr><td class="">Giai đoạn 4</td><td class="">Report &amp; Dashboard Gen</td><td class="">Sinh báo cáo Markdown/HTML chuẩn PDF và đồng bộ Localhost Streamlit (<code>:8501</code>) &amp; Web (<code>:3000</code>).</td><td class=""><code>Bao_cao_De_04_ChoVietSo.md</code> / <code>.html</code></td></tr><tr><td class=""><b>Gate 3</b></td><td class=""><b>Executive Sign-off</b></td><td class="">Duyệt văn phong và số liệu cuối cùng trước khi ban hành chính thức.</td><td class="">Bản phát hành chính thức</td></tr></tbody></table>
+
+    <h2>3. Chuẩn bị, Làm sạch, Đối soát &amp; Chống nhân bản dữ liệu (Task 2)</h2>
+    <h3>3.1. Đối soát toàn vẹn số dòng (Row Reconciliation)</h3>
+    <table><thead><tr><th class="">Hạng mục đối soát</th><th class="num">Số dòng</th><th class="num">Tỷ lệ</th><th class="">Trạng thái kiểm toán</th></tr></thead><tbody><tr><td class="">Nguồn <code>source_A.csv</code></td><td class="num">24.000</td><td class="num">49.50%</td><td class="">Đã gắn <code>source_file</code>, <code>source_row</code></td></tr><tr><td class="">Nguồn <code>source_B.csv</code></td><td class="num">24.480</td><td class="num">50.50%</td><td class="">Đã gắn <code>source_file</code>, <code>source_row</code></td></tr><tr><td class=""><b>Tổng đầu vào (Input)</b></td><td class="num"><b>48.480</b></td><td class="num"><b>100.00%</b></td><td class="">Cơ sở đối soát gốc</td></tr><tr><td class="">Dữ liệu sạch (<code>clean.csv</code>)</td><td class="num">45.120</td><td class="num">93.07%</td><td class="">0 Null trên 12 cột nghiệp vụ</td></tr><tr><td class="">Cách ly lỗi (<code>quarantine.csv</code>)</td><td class="num">2.880</td><td class="num">5.94%</td><td class="">Không tự ý điền (no imputation)</td></tr><tr><td class="">Trùng lặp (<code>duplicates.csv</code>)</td><td class="num">480</td><td class="num">0.99%</td><td class="">Giữ dòng gốc hợp lệ (0 xung đột nội dung)</td></tr><tr><td class=""><b>Kiểm toán Input == Clean + Quarantine + Duplicates</b></td><td class="num"><b>48.480</b></td><td class="num"><b>Lệch 0 dòng</b></td><td class=""><span class="badge-ok">PASS (reconciled = True)</span></td></tr></tbody></table>
+
+    <h3>3.2. Phân loại nguyên nhân cách ly (<code>quarantine_reason</code>)</h3>
+    <table><thead><tr><th class="">Mã lỗi</th><th class="num">Số dòng</th><th class="num">Tỷ trọng</th><th class="">Mô tả quy ước Đề 04</th></tr></thead><tbody><tr><td class=""><code>invalid_product_id_fk</code></td><td class="num">480</td><td class="num">16.67%</td><td class="">Mã sản phẩm không tồn tại trong bảng danh mục `items.csv`</td></tr><tr><td class=""><code>invalid_unit_price</code></td><td class="num">480</td><td class="num">16.67%</td><td class="">Đơn giá âm hoặc không hợp lệ (<= 0 / sai kiểu)</td></tr><tr><td class=""><code>invalid_discount_rate</code></td><td class="num">480</td><td class="num">16.67%</td><td class="">Tỷ lệ chiết khấu nằm ngoài miền hợp lệ [0, 1]</td></tr><tr><td class=""><code>invalid_quantity</code></td><td class="num">480</td><td class="num">16.67%</td><td class="">Số lượng đặt hàng <= 0 hoặc không phải số nguyên dương</td></tr><tr><td class=""><code>invalid_record_date</code></td><td class="num">480</td><td class="num">16.67%</td><td class="">Ngày giao dịch không phân giải được hoặc nằm ngoài phạm vi</td></tr><tr><td class=""><code>missing_zone_id</code></td><td class="num">480</td><td class="num">16.67%</td><td class="">Khuyết mã khu vực (`zone_id` Null) — không tự điền</td></tr></tbody></table>
+
+    <h3>3.3. Ngoại lai hợp lệ (Valid Outliers — Tukey 1.5×IQR)</h3>
+    <p>Ngưỡng trên Tukey trên doanh thu đơn <code>COMPLETED</code> là <b>2.825.910 VNĐ</b> (Q1 = 538.560, Q3 = 1.453.500). Có <b>224 giao dịch ngoại lai</b> (0.56%) được <b>GIỮ NGUYÊN</b> trong <code>clean.csv</code> (<code>is_outlier = True</code>) vì đều là đơn sỉ hợp lệ (<code>quantity</code> 120–150). Top 5 giao dịch lớn nhất:</p>
+    <table><thead><tr><th class="">Nguồn &amp; Dòng</th><th class="">Mã đơn</th><th class="">Ngày</th><th class="">Vùng / Kênh</th><th class="">Nhóm hàng</th><th class="num">SL</th><th class="num">Đơn giá</th><th class="num">CK</th><th class="num">Doanh thu</th></tr></thead><tbody><tr><td class=""><code>source_A.csv</code>:#8077</td><td class=""><code>D04-016151</code></td><td class="">2025-07-28</td><td class="">NAM / WEB</td><td class="">HOME</td><td class="num">150</td><td class="num">536.800</td><td class="num">0.00%</td><td class="num"><b>80.520.000</b></td></tr><tr><td class=""><code>source_A.csv</code>:#14329</td><td class=""><code>D04-028655</code></td><td class="">2025-11-09</td><td class="">NAM / APP</td><td class="">BOOK</td><td class="num">150</td><td class="num">522.100</td><td class="num">0.00%</td><td class="num"><b>78.315.000</b></td></tr><tr><td class=""><code>source_B.csv</code>:#14068</td><td class=""><code>D04-028134</code></td><td class="">2025-03-15</td><td class="">BAC / APP</td><td class="">HOME</td><td class="num">150</td><td class="num">510.000</td><td class="num">5.00%</td><td class="num"><b>72.675.000</b></td></tr><tr><td class=""><code>source_A.csv</code>:#10682</td><td class=""><code>D04-021361</code></td><td class="">2025-07-13</td><td class="">TRUNG / APP</td><td class="">HOME</td><td class="num">150</td><td class="num">497.200</td><td class="num">15.00%</td><td class="num"><b>63.393.000</b></td></tr><tr><td class=""><code>source_A.csv</code>:#262</td><td class=""><code>D04-000521</code></td><td class="">2025-09-13</td><td class="">NAM / APP</td><td class="">BEAUTY</td><td class="num">150</td><td class="num">497.200</td><td class="num">15.00%</td><td class="num"><b>63.393.000</b></td></tr></tbody></table>
+
+    <h3>3.4. Kiểm toán Chống nhân bản dòng (Anti-Fanout Check)</h3>
+    <p>Bảng <code>events.csv</code> có <b>72.210 dòng</b> (36.041 mã đơn duy nhất). Nếu nối trực tiếp sẽ phình lên <b>79.125 dòng</b>. Sau khi tổng hợp về 1 dòng / <code>record_id</code> trước khi nối:</p>
+    <ul>
+      <li>Số dòng trước / sau Join: <code>45.120</code> → <b><code>45.120</code></b> (Lệch 0 dòng — <span class="badge-ok">PASS</span>).</li>
+      <li>Doanh thu trước / sau Join: <code>44.863.962.495 VNĐ</code> → <b><code>44.863.962.495 VNĐ</code></b> (Lệch 0 VNĐ — <span class="badge-ok">PASS</span>).</li>
+    </ul>
+
+    <h2>4. Phân tích Khám phá Dữ liệu (EDA) &amp; Tương quan</h2>
+    <table><thead><tr><th class="">Biến phân tích</th><th class="num">N</th><th class="num">Mean</th><th class="num">Std (ddof=1)</th><th class="num">Min</th><th class="num">P25</th><th class="num">Median</th><th class="num">P75</th><th class="num">P99</th><th class="num">Max</th></tr></thead><tbody><tr><td class="">Doanh thu (VNĐ)</td><td class="num">39.825</td><td class="num">1.126.528</td><td class="num">1.732.079</td><td class="num">156.200</td><td class="num">538.560</td><td class="num">965.580</td><td class="num">1.453.500</td><td class="num">2.684.000</td><td class="num">80.520.000</td></tr><tr><td class="">Lợi nhuận gộp (VNĐ)</td><td class="num">39.825</td><td class="num">375.267</td><td class="num">585.004</td><td class="num">7.302</td><td class="num">176.000</td><td class="num">311.580</td><td class="num">487.872</td><td class="num">1.014.048</td><td class="num">31.402.800</td></tr><tr><td class="">Biên LN gộp (tỷ lệ)</td><td class="num">39.825</td><td class="num">0.3299</td><td class="num">0.0572</td><td class="num">0.0362</td><td class="num">0.3020</td><td class="num">0.3370</td><td class="num">0.3711</td><td class="num">0.4191</td><td class="num">0.4191</td></tr><tr><td class="">Số lượng (đv)</td><td class="num">39.825</td><td class="num">3.25</td><td class="num">4.67</td><td class="num">1.00</td><td class="num">2.00</td><td class="num">3.00</td><td class="num">4.00</td><td class="num">7.00</td><td class="num">150.00</td></tr><tr><td class="">Số ngày giao hàng</td><td class="num">39.825</td><td class="num">20.39</td><td class="num">11.51</td><td class="num">1.00</td><td class="num">10.00</td><td class="num">20.00</td><td class="num">30.00</td><td class="num">40.00</td><td class="num">40.00</td></tr><tr><td class="">Điểm sự kiện TB (1–5)</td><td class="num">29.834</td><td class="num">3.00</td><td class="num">1.10</td><td class="num">1.00</td><td class="num">2.00</td><td class="num">3.00</td><td class="num">4.00</td><td class="num">5.00</td><td class="num">5.00</td></tr></tbody></table>
+    <table><thead><tr><th class="">Cặp biến kiểm định</th><th class="num">N cặp hợp lệ</th><th class="num">Pearson r</th><th class="">Diễn giải nghiệp vụ</th></tr></thead><tbody><tr><td class=""><code>discount_rate</code> vs <code>gross_margin</code></td><td class="num">39.825</td><td class="num"><span class="neg">-0.8761</span></td><td class="">Tương quan nghịch rất mạnh: chiết khấu sâu ăn mòn trực tiếp biên lợi nhuận.</td></tr><tr><td class=""><code>delivery_days</code> vs <code>event_score_mean</code></td><td class="num">29.834</td><td class="num">0.0020</td><td class="">Không có tương quan tuyến tính đáng kể.</td></tr><tr><td class=""><code>promo_index</code> vs <code>revenue</code></td><td class="num">39.825</td><td class="num">-0.0110</td><td class="">Chỉ số bối cảnh khuyến mãi chưa thúc đẩy quy mô đơn hàng.</td></tr></tbody></table>
+
+    <h2>5. Kết quả KPI theo Quý &amp; 12 Tháng năm 2025</h2>
+    <h3>5.1. Tổng hợp theo Quý (Q1–Q4/2025)</h3>
+    <table><thead><tr><th class="">Quý</th><th class="num">Đơn sạch</th><th class="num">Hoàn tất</th><th class="num">Đơn hủy</th><th class="num">Doanh thu</th><th class="num">Lợi nhuận gộp</th><th class="num">Biên LN</th><th class="num">Tỷ lệ hủy</th><th class="num">Chỉ tiêu</th><th class="num">% Đạt</th></tr></thead><tbody><tr><td class=""><b>Q1/2025</b></td><td class="num">11.215</td><td class="num">9.956</td><td class="num">672</td><td class="num">11.133.436.570</td><td class="num">3.828.578.966</td><td class="num"><b>34.39%</b></td><td class="num"><b>5.99%</b></td><td class="num">11.606.721.185</td><td class="num">95.92%</td></tr><tr><td class=""><b>Q2/2025</b></td><td class="num">11.159</td><td class="num">9.895</td><td class="num">662</td><td class="num">10.989.072.611</td><td class="num">3.797.858.251</td><td class="num"><b>34.56%</b></td><td class="num"><b>5.93%</b></td><td class="num">11.445.935.886</td><td class="num">96.01%</td></tr><tr><td class=""><b>Q3/2025</b></td><td class="num">11.325</td><td class="num">10.096</td><td class="num">669</td><td class="num">11.267.885.569</td><td class="num">3.891.770.449</td><td class="num"><b>34.54%</b></td><td class="num"><b>5.91%</b></td><td class="num">11.606.114.266</td><td class="num">97.09%</td></tr><tr><td class=""><b>Q4/2025</b></td><td class="num">11.421</td><td class="num">9.878</td><td class="num">998</td><td class="num">11.473.567.745</td><td class="num">3.426.785.793</td><td class="num"><b>29.87%</b></td><td class="num"><b>8.74%</b></td><td class="num">11.881.512.292</td><td class="num">96.57%</td></tr><tr><td class=""><b>Cả năm 2025</b></td><td class="num"><b>45.120</b></td><td class="num"><b>39.825</b></td><td class="num"><b>3.001</b></td><td class="num"><b>44.863.962.495</b></td><td class="num"><b>14.944.993.459</b></td><td class="num"><b>33.31%</b></td><td class="num"><b>6.65%</b></td><td class="num"><b>46.540.283.629</b></td><td class="num"><b>96.40%</b></td></tr></tbody></table>
+
+    <h3>5.2. Diễn biến chi tiết 12 tháng</h3>
+    <table><thead><tr><th class="">Tháng</th><th class="num">Đơn sạch</th><th class="num">Doanh thu (VNĐ)</th><th class="num">Lợi nhuận gộp (VNĐ)</th><th class="num">Biên LN gộp</th><th class="num">Tỷ lệ hủy</th><th class="num">Chỉ tiêu (VNĐ)</th><th class="num">% Đạt</th></tr></thead><tbody><tr><td class="">2025-01</td><td class="num">3.842</td><td class="num">3.874.560.122</td><td class="num">1.334.527.198</td><td class="num"><span class="badge-ok">34.44%</span></td><td class="num"><span class="badge-ok">5.41%</span></td><td class="num">3.936.729.120</td><td class="num">98.42%</td></tr><tr><td class="">2025-02</td><td class="num">3.510</td><td class="num">3.405.275.664</td><td class="num">1.175.225.952</td><td class="num"><span class="badge-ok">34.51%</span></td><td class="num"><span class="badge-ok">6.30%</span></td><td class="num">3.564.737.993</td><td class="num">95.53%</td></tr><tr><td class="">2025-03</td><td class="num">3.863</td><td class="num">3.853.600.784</td><td class="num">1.318.825.816</td><td class="num"><span class="badge-ok">34.22%</span></td><td class="num"><span class="badge-ok">6.29%</span></td><td class="num">4.105.254.072</td><td class="num">93.87%</td></tr><tr><td class="">2025-04</td><td class="num">3.602</td><td class="num">3.498.399.875</td><td class="num">1.209.975.847</td><td class="num"><span class="badge-ok">34.59%</span></td><td class="num"><span class="badge-ok">5.72%</span></td><td class="num">3.639.761.839</td><td class="num">96.12%</td></tr><tr><td class="">2025-05</td><td class="num">3.821</td><td class="num">3.761.779.530</td><td class="num">1.303.018.126</td><td class="num"><span class="badge-ok">34.64%</span></td><td class="num"><span class="badge-ok">6.12%</span></td><td class="num">3.909.956.810</td><td class="num">96.21%</td></tr><tr><td class="">2025-06</td><td class="num">3.736</td><td class="num">3.728.893.206</td><td class="num">1.284.864.278</td><td class="num"><span class="badge-ok">34.46%</span></td><td class="num"><span class="badge-ok">5.94%</span></td><td class="num">3.896.217.237</td><td class="num">95.71%</td></tr><tr><td class="">2025-07</td><td class="num">3.807</td><td class="num">3.833.943.264</td><td class="num">1.328.646.668</td><td class="num"><span class="badge-ok">34.65%</span></td><td class="num"><span class="badge-ok">6.12%</span></td><td class="num">3.886.634.759</td><td class="num">98.64%</td></tr><tr><td class="">2025-08</td><td class="num">3.789</td><td class="num">3.799.854.579</td><td class="num">1.314.390.059</td><td class="num"><span class="badge-ok">34.59%</span></td><td class="num"><span class="badge-ok">5.96%</span></td><td class="num">3.889.190.475</td><td class="num">97.70%</td></tr><tr><td class="">2025-09</td><td class="num">3.729</td><td class="num">3.634.087.726</td><td class="num">1.248.733.722</td><td class="num"><span class="badge-ok">34.36%</span></td><td class="num"><span class="badge-ok">5.63%</span></td><td class="num">3.830.289.032</td><td class="num">94.88%</td></tr><tr><td class="">2025-10</td><td class="num">3.917</td><td class="num">3.952.400.118</td><td class="num">1.173.404.866</td><td class="num"><span class="badge-warn">29.69%</span></td><td class="num"><span class="badge-warn">8.12%</span></td><td class="num">4.147.191.198</td><td class="num">95.30%</td></tr><tr><td class="">2025-11</td><td class="num">3.653</td><td class="num">3.851.462.834</td><td class="num">1.152.675.666</td><td class="num"><span class="badge-warn">29.93%</span></td><td class="num"><span class="badge-warn">8.81%</span></td><td class="num">3.973.299.583</td><td class="num">96.93%</td></tr><tr><td class="">2025-12</td><td class="num">3.851</td><td class="num">3.669.704.793</td><td class="num">1.100.705.261</td><td class="num"><span class="badge-warn">29.99%</span></td><td class="num"><span class="badge-warn">9.30%</span></td><td class="num">3.761.021.511</td><td class="num">97.57%</td></tr></tbody></table>
+
+    <h2>6. Chẩn đoán Nguyên nhân gốc rễ (Q3 → Q4 &amp; Tỷ lệ hủy)</h2>
+    <h3>6.1. Phân tích đóng góp biến động doanh thu Q3 → Q4/2025 (+205.682.176 VNĐ; +1.83%)</h3>
+    <div class="grid-2">
+      <div class="subcard"><h4>Theo Kênh bán hàng (`channel`)</h4><table><thead><tr><th class="">Phân đoạn</th><th class="num">Q3 (VNĐ)</th><th class="num">Q4 (VNĐ)</th><th class="num">Delta (VNĐ)</th><th class="num">Tăng trưởng</th><th class="num">Đóng góp</th></tr></thead><tbody><tr><td class=""><b>APP</b></td><td class="num">3.753.285.601</td><td class="num">4.228.674.992</td><td class="num"><span class="pos">+475.389.391</span></td><td class="num"><span class="pos">+12.67%</span></td><td class="num">+231.13%</td></tr><tr><td class=""><b>SOCIAL</b></td><td class="num">3.598.085.414</td><td class="num">3.212.645.549</td><td class="num"><span class="neg">-385.439.865</span></td><td class="num"><span class="neg">-10.71%</span></td><td class="num">-187.40%</td></tr><tr><td class=""><b>WEB</b></td><td class="num">3.916.514.554</td><td class="num">4.032.247.204</td><td class="num"><span class="pos">+115.732.650</span></td><td class="num"><span class="pos">+2.95%</span></td><td class="num">+56.27%</td></tr></tbody></table></div><div class="subcard"><h4>Theo Nhóm sản phẩm (`category`)</h4><table><thead><tr><th class="">Phân đoạn</th><th class="num">Q3 (VNĐ)</th><th class="num">Q4 (VNĐ)</th><th class="num">Delta (VNĐ)</th><th class="num">Tăng trưởng</th><th class="num">Đóng góp</th></tr></thead><tbody><tr><td class=""><b>BEAUTY</b></td><td class="num">2.824.333.510</td><td class="num">3.326.225.197</td><td class="num"><span class="pos">+501.891.687</span></td><td class="num"><span class="pos">+17.77%</span></td><td class="num">+244.01%</td></tr><tr><td class=""><b>HOME</b></td><td class="num">2.894.111.925</td><td class="num">2.592.729.417</td><td class="num"><span class="neg">-301.382.508</span></td><td class="num"><span class="neg">-10.41%</span></td><td class="num">-146.53%</td></tr><tr><td class=""><b>BOOK</b></td><td class="num">2.768.322.307</td><td class="num">2.853.185.001</td><td class="num"><span class="pos">+84.862.694</span></td><td class="num"><span class="pos">+3.07%</span></td><td class="num">+41.26%</td></tr><tr><td class=""><b>SPORT</b></td><td class="num">2.781.117.827</td><td class="num">2.701.428.130</td><td class="num"><span class="neg">-79.689.697</span></td><td class="num"><span class="neg">-2.87%</span></td><td class="num">-38.74%</td></tr></tbody></table></div><div class="subcard"><h4>Theo Vùng địa lý (`region`)</h4><table><thead><tr><th class="">Phân đoạn</th><th class="num">Q3 (VNĐ)</th><th class="num">Q4 (VNĐ)</th><th class="num">Delta (VNĐ)</th><th class="num">Tăng trưởng</th><th class="num">Đóng góp</th></tr></thead><tbody><tr><td class=""><b>TRUNG</b></td><td class="num">3.588.437.742</td><td class="num">3.766.210.002</td><td class="num"><span class="pos">+177.772.260</span></td><td class="num"><span class="pos">+4.95%</span></td><td class="num">+86.43%</td></tr><tr><td class=""><b>BAC</b></td><td class="num">3.642.083.850</td><td class="num">3.802.529.968</td><td class="num"><span class="pos">+160.446.118</span></td><td class="num"><span class="pos">+4.41%</span></td><td class="num">+78.01%</td></tr><tr><td class=""><b>NAM</b></td><td class="num">4.037.363.977</td><td class="num">3.904.827.775</td><td class="num"><span class="neg">-132.536.202</span></td><td class="num"><span class="neg">-3.28%</span></td><td class="num">-64.44%</td></tr></tbody></table></div><div class="subcard"><h4>Theo Phân khúc khách hàng (`segment`)</h4><table><thead><tr><th class="">Phân đoạn</th><th class="num">Q3 (VNĐ)</th><th class="num">Q4 (VNĐ)</th><th class="num">Delta (VNĐ)</th><th class="num">Tăng trưởng</th><th class="num">Đóng góp</th></tr></thead><tbody><tr><td class=""><b>NEW</b></td><td class="num">3.623.592.508</td><td class="num">3.901.044.863</td><td class="num"><span class="pos">+277.452.355</span></td><td class="num"><span class="pos">+7.66%</span></td><td class="num">+134.89%</td></tr><tr><td class=""><b>REGULAR</b></td><td class="num">3.965.583.943</td><td class="num">3.720.806.895</td><td class="num"><span class="neg">-244.777.048</span></td><td class="num"><span class="neg">-6.17%</span></td><td class="num">-119.01%</td></tr><tr><td class=""><b>PRIORITY</b></td><td class="num">3.678.709.118</td><td class="num">3.851.715.987</td><td class="num"><span class="pos">+173.006.869</span></td><td class="num"><span class="pos">+4.70%</span></td><td class="num">+84.11%</td></tr></tbody></table></div>
+    </div>
+
+    <h3>6.2. Các yếu tố tác động tới Tỷ lệ hủy đơn (Tách rõ Pre-order &amp; Post-order)</h3>
+    <table><thead><tr><th class="">Yếu tố</th><th class="">Nhóm / Mức</th><th class="num">Tổng đơn</th><th class="num">Đơn hủy</th><th class="num">Tỷ lệ hủy</th><th class="">Nhận định</th></tr></thead><tbody><tr><td class=""><b>Kênh đặt (Pre-order)</b></td><td class="">APP</td><td class="num">14.996</td><td class="num">836</td><td class="num"><b>5.57%</b></td><td class="">SOCIAL cao vượt trội (+2,89 điểm % so với APP)</td></tr><tr><td class=""></td><td class="">SOCIAL</td><td class="num">15.084</td><td class="num">1.276</td><td class="num"><b>8.46%</b></td><td class=""></td></tr><tr><td class=""></td><td class="">WEB</td><td class="num">15.040</td><td class="num">889</td><td class="num"><b>5.91%</b></td><td class=""></td></tr><tr><td class=""><b>Mức chiết khấu (Pre-order)</b></td><td class=""><= trung vị (0.08)</td><td class="num">27.703</td><td class="num">1.640</td><td class="num"><b>5.92%</b></td><td class="">Đơn chiết khấu > 8% có tỷ lệ hủy cao hơn +1,89 điểm %</td></tr><tr><td class=""></td><td class="">> trung vị (0.08)</td><td class="num">17.417</td><td class="num">1.361</td><td class="num"><b>7.81%</b></td><td class=""></td></tr><tr><td class=""><b>Vùng địa lý (Pre-order)</b></td><td class="">BAC</td><td class="num">15.104</td><td class="num">957</td><td class="num"><b>6.34%</b></td><td class="">Miền TRUNG có tỷ lệ hủy cao nhất (7,21%)</td></tr><tr><td class=""></td><td class="">NAM</td><td class="num">15.145</td><td class="num">972</td><td class="num"><b>6.42%</b></td><td class=""></td></tr><tr><td class=""></td><td class="">TRUNG</td><td class="num">14.871</td><td class="num">1.072</td><td class="num"><b>7.21%</b></td><td class=""></td></tr><tr><td class=""><b>Ngày giao dự kiến (Pre-order)</b></td><td class="">0-2 ngày</td><td class="num">2.273</td><td class="num">153</td><td class="num"><b>6.73%</b></td><td class="">Chênh lệch nhỏ giữa các khung thời gian (6,60%–7,25%)</td></tr><tr><td class=""></td><td class="">3-4 ngày</td><td class="num">2.263</td><td class="num">164</td><td class="num"><b>7.25%</b></td><td class=""></td></tr><tr><td class=""></td><td class="">5-6 ngày</td><td class="num">2.356</td><td class="num">162</td><td class="num"><b>6.88%</b></td><td class=""></td></tr><tr><td class=""></td><td class="">>=7 ngày</td><td class="num">38.228</td><td class="num">2.522</td><td class="num"><b>6.60%</b></td><td class=""></td></tr><tr><td class=""><b>Số sự kiện hậu mãi (Post-order)</b></td><td class="">0 sự kiện</td><td class="num">11.278</td><td class="num">715</td><td class="num"><b>6.34%</b></td><td class="">Biến hậu kiểm — không dùng để dự báo trước khi chốt đơn</td></tr><tr><td class=""></td><td class="">1 sự kiện</td><td class="num">11.149</td><td class="num">772</td><td class="num"><b>6.92%</b></td><td class=""></td></tr><tr><td class=""></td><td class="">2 sự kiện</td><td class="num">11.381</td><td class="num">745</td><td class="num"><b>6.55%</b></td><td class=""></td></tr><tr><td class=""></td><td class="">>=3 sự kiện</td><td class="num">11.312</td><td class="num">769</td><td class="num"><b>6.80%</b></td><td class=""></td></tr></tbody></table>
+
+    <h2>7. Kiểm thử Tính bất biến khi tái nạp (Idempotency — <code>replay_batch.csv</code>)</h2>
+    <table><thead><tr><th class="">Lần chạy</th><th class="num">Dòng đầu vào</th><th class="num">Nạp mới hợp lệ</th><th class="num">Bỏ qua trùng khóa</th><th class="num">Tổng khóa sau chạy</th><th class="num">Doanh thu nạp mới (VNĐ)</th></tr></thead><tbody><tr><td class=""><b>Lần 1</b></td><td class="num">1.050</td><td class="num">1.000</td><td class="num">50</td><td class="num"><b>46.120</b></td><td class="num">1.006.136.998</td></tr><tr><td class=""><b>Lần 2</b></td><td class="num">1.050</td><td class="num">0</td><td class="num">1.050</td><td class="num"><b>46.120</b></td><td class="num">0</td></tr></tbody></table>
+    <p><b>Kết luận:</b> Hệ thống đạt <b>Idempotent 100%</b> — chạy lại lần 2 trên cùng lô dữ liệu không phát sinh thêm bản ghi hay doanh thu trùng lặp.</p>
+
+    <h2>8. Khuyến nghị Hành động (Q1–Q2/2026)</h2>
+    <table><thead><tr><th class="">Ưu tiên</th><th class="">Hạng mục hành động</th><th class="">Căn cứ định lượng</th><th class="">Mục tiêu kỳ vọng</th></tr></thead><tbody><tr><td class=""><b>P0</b></td><td class="">Đặt trần chiết khấu theo ngành hàng &amp; kiểm soát khuyến mãi Q4</td><td class=""><code>r = -0.8761</code>; biên LN Q4 rơi từ 34,5% xuống 29,8%; đơn CK &gt;8% hủy 7,81%.</td><td class="">Khôi phục biên LN gộp về <b>33,5%–34,5%</b>.</td></tr><tr><td class=""><b>P0</b></td><td class="">Siết xác thực đơn hàng kênh <code>SOCIAL</code> &amp; khu vực <code>TRUNG</code></td><td class="">SOCIAL giảm -10,71% và hủy cao nhất <b>8,46%</b>; miền TRUNG hủy <b>7,21%</b>.</td><td class="">Giảm tỷ lệ hủy SOCIAL xuống dưới <b>6,5%</b>.</td></tr><tr><td class=""><b>P1</b></td><td class="">Nhân rộng <code>APP</code> + <code>BEAUTY</code>; phục hồi <code>HOME</code> &amp; khách <code>REGULAR</code></td><td class="">APP (+12,67%), BEAUTY (+17,77%) kéo tăng trưởng; HOME (-10,41%), REGULAR (-6,17%) giảm.</td><td class="">Chuyển dịch tệp SOCIAL sang APP; giữ chân tệp REGULAR.</td></tr><tr><td class=""><b>P1</b></td><td class="">Áp dụng Data Contract tại tầng nhập liệu nguồn</td><td class="">5,94% lỗi chuẩn hóa (6 lỗi × 480 dòng) + 0,99% trùng lặp khóa.</td><td class="">Giảm tỷ lệ cách ly xuống <b>&lt; 1,0%</b>.</td></tr></tbody></table>
+
+    <footer>
+      Báo cáo được xuất tự động từ <code>scripts/generate_report_de04.py</code> ngày 06/12/2026 • Hệ thống Data Analytics Agent Đề 04 (Chợ Việt Số).
+    </footer>
+  </div>
+</body>
+</html>
